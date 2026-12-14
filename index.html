@@ -1,5 +1,5 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풍차돌리기 v5.9.146</title><style>
-/* v5.9.146: mobile direct order-card actions */
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풍차돌리기 v5.9.147</title><style>
+/* v5.9.147: mobile direct order-card actions */
 .wm145OrderLine{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;border-bottom:1px solid #edf1f6}
 .wm145LineButtons{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end}
 .wm145LineButtons button{border:1px solid #bcd2e6;border-radius:9px;background:#edf5ff;color:#1b4c79;padding:8px 12px;font-size:14px;font-weight:700;min-height:42px;cursor:pointer}
@@ -4828,7 +4828,7 @@ function mountTime(){if(mode!=='general'||![1,2].includes(gt))return;const host=
 const oldrender=render;render=function(){const r=oldrender.apply(this,arguments);mountTime();return r};mountTime();
 })();
 </script>
- <script id="wmVersion118Display">(function(){const version='v5.9.146';let queued=false;const re=/\bv\d+(?:\.\d+){1,3}\b/g;function clean(root){const w=root.ownerDocument.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,textarea,input,pre,code'))continue;const t=n.nodeValue;const v=t.replace(re,version);if(t!==v)n.nodeValue=v;}}function normalize(){document.title='풍차 통합 '+version+' mobile';const h=document.querySelector('header h1 small');if(h&&h.textContent!==version)h.textContent=version;for(const root of document.querySelectorAll('header,main,#hub'))clean(root);for(const f of document.querySelectorAll('iframe')){try{if(f.contentDocument?.body){clean(f.contentDocument.body);f.contentDocument.title=f.contentDocument.title.replace(re,version);}}catch(e){}}}function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;normalize()})}}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('load',schedule,true);normalize();})();</script>
+ <script id="wmVersion118Display">(function(){const version='v5.9.147';let queued=false;const re=/\bv\d+(?:\.\d+){1,3}\b/g;function clean(root){const w=root.ownerDocument.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,textarea,input,pre,code'))continue;const t=n.nodeValue;const v=t.replace(re,version);if(t!==v)n.nodeValue=v;}}function normalize(){document.title='풍차 통합 '+version+' mobile';const h=document.querySelector('header h1 small');if(h&&h.textContent!==version)h.textContent=version;for(const root of document.querySelectorAll('header,main,#hub'))clean(root);for(const f of document.querySelectorAll('iframe')){try{if(f.contentDocument?.body){clean(f.contentDocument.body);f.contentDocument.title=f.contentDocument.title.replace(re,version);}}catch(e){}}}function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;normalize()})}}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('load',schedule,true);normalize();})();</script>
 <style>.cc118tools{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px}.cc118tools button{flex:1 0 15%;min-width:42px;padding:7px 4px;font-size:13px}.cc118tools button[aria-pressed=true]{background:#16324f;color:white}.cc118range{width:100%;accent-color:#16324f;min-height:28px}.cc118note{font-size:13px;color:#526579;margin:5px 0}</style>
 <script id="cc118SettingsUI">
 (function(){
@@ -6503,7 +6503,7 @@ try{paintParent128()}catch(_){ }
 </script>
 
 <style id="wm130MobileCSS">
-/* v5.9.146: mobile-only presentation. Native engines, records and panels remain present. */
+/* v5.9.147: mobile-only presentation. Native engines, records and panels remain present. */
 @media (max-width:760px){
  body.wm130Ready{--wm130Ink:#172b42;--wm130Blue:#1556a4;--wm130Line:#dbe5f0;--wm130Soft:#f3f7fb;background:#f2f6fa;color:var(--wm130Ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom));font-size:15px;line-height:1.48}
  body.wm130Ready>header{display:block!important;padding:12px 14px 12px!important;background:#122d4e;color:#fff;border:0;box-shadow:0 3px 12px #153a5f22;position:relative;z-index:12}
@@ -6583,7 +6583,7 @@ try{paintParent128()}catch(_){ }
 }
 @media(max-width:355px){#wm130Quick button{font-size:10px}#wm130Dock button{font-size:10px}.wm130Kinds button{font-size:11px}body.wm130Ready section{padding:12px 9px}}
 @media(min-width:761px){#wm130Head,#wm130Quick,#wm130Dock,#wm130More{display:none!important}}
-/* v5.9.146 mobile refinement: native renderers set inline display=block;
+/* v5.9.147 mobile refinement: native renderers set inline display=block;
    the mobile reading order must explicitly override that inline property. */
 @media(max-width:760px){
  body.wm130Ready[data-wm130-mode="cc"] #main,
@@ -6625,14 +6625,14 @@ try{paintParent128()}catch(_){ }
 
 </style>
 <script id="wm130MobileUI">
-/* Windmill v5.9.146 MOBILE UI ONLY.
+/* Windmill v5.9.147 MOBILE UI ONLY.
    Original 36 scripts, all trade engines, fills, simulations and persisted schemas stay intact.
    New controls exclusively call pre-existing navigation and read-only view functions. */
 (function(){
 'use strict';
 const get=id=>document.getElementById(id);
 const kinds=[['home','통합 홈'],['basic','기본풍차'],['cc','커버드콜'],['general','일반풍차']];
-const menu=[['home','홈','house'],['orders','오늘 주문','clipboard'],['records','회차기록','rows'],['more','더보기','more']];
+const menu=[['home','홈','house'],['orders','오늘 주문','clipboard'],['records','회차기록','rows'],['analysis','분석·백테스트','trend'],['more','더보기','more']];
 const icons={
  house:'<path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/>',
  clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4h6M9 9h6M9 13h6M9 17h4"/>',
@@ -6649,23 +6649,23 @@ const state=()=>{
  if(m==='cc'){
    const st=get('main')?.querySelector('.wm126Card,.wm126Intro.wm126Status,.wm126Close');
    if(st&&Array.from(get('main')?.children||[]).some(x=>x.classList?.contains('wm126Card')))return 'stocks';
-   if(tab===1)return 'records';if(tab===2||tab===3||tab===4)return 'more';return 'orders';
+   if(tab===1)return 'records';if(tab===4)return 'analysis';if(tab===2||tab===3)return 'more';return 'orders';
  }
- if(m==='general')return gt===0?'stocks':gt===1?'orders':gt===2?'records':'more';
+ if(m==='general')return gt===0?'stocks':gt===1?'orders':gt===2?'records':gt===28?'analysis':'more';
  try{const t=get('basicFrame')?.contentWindow?.wm126BasicState?.()?.tab;
-   return t==='dash'?'stocks':t==='rounds'?'records':t==='orders'?'orders':'more';
+   return t==='dash'?'stocks':t==='rounds'?'records':t==='bt'?'analysis':t==='orders'?'orders':'more';
  }catch(_){return 'orders'}
 };
 function renderShell(){
  if(!mobile())return;
  try{
   const m=kind();if(m!=='home')lastKind=m;
-  document.title='풍차돌리기 v5.9.146';
+  document.title='풍차돌리기 v5.9.147';
   document.body.classList.add('wm130Ready');document.body.dataset.wm130Mode=m;
   document.body.classList.toggle('wm132SimActive',Boolean(wm132SimKind));
   document.body.dataset.wm132Sim=wm132SimKind||'';
   const top=get('wm130Head'),dock=get('wm130Dock');if(!top||!dock)return;
-  top.innerHTML=`<div class="wm130Brand wm132Brand"><strong>풍차돌리기</strong><span class="wm130Version">v5.9.146</span></div>
+  top.innerHTML=`<div class="wm130Brand wm132Brand"><strong>풍차돌리기</strong><span class="wm130Version">v5.9.147</span></div>
    <div class="wm130Kinds" role="group" aria-label="풍차 선택">${kinds.map(([id,label])=>`<button type="button" class="${m===id?'on':''}" ${m===id?'aria-current="page"':''} onclick="wm130Kind('${id}')">${label}</button>`).join('')}</div>
    ${m==='home'?'':`<div class="wm132ModeLine"><span class="wm132Current"><i class="wm132StatusDot"></i>${m==='basic'?'기본풍차 · SOXL':m==='cc'?'국내 커버드콜풍차':'국내 일반풍차'}<small>실전</small></span><button class="wm132SimLaunch" type="button" onclick="wm132OpenSim()">모의운용 열기 <span aria-hidden="true">↗</span></button></div>`}`;
   const current=state();
@@ -6676,7 +6676,7 @@ function renderShell(){
   if(simHead){simHead.hidden=!wm132SimKind;if(wm132SimKind)simHead.innerHTML=`<div class="wm132SimTopRow"><button type="button" onclick="wm132ReturnSim()">← 실전으로</button><div><strong>모의운용</strong><small>${wm132SimKind==='basic'?'기본풍차 · SOXL':'국내 일반풍차'} · 실전 원장과 분리</small></div></div>${wm132SimKind==='general'?`<div class="wm132SimNav">${[['stocks','종목 현황'],['orders','오늘 주문'],['records','회차기록']].map(([id,label])=>`<button class="${current===id?'on':''}" onclick="wm132SimNav('${id}')">${label}</button>`).join('')}</div>`:''}`;}
   if(m==='basic')styleBasic();
   if(m==='home')paintHome();else {paintIntro(m);if(m==='cc'||m==='general')wm131Summary(m);}
- }catch(e){console.warn('v5.9.146 공통 모바일 UI 표시 실패',e)}
+ }catch(e){console.warn('v5.9.147 공통 모바일 UI 표시 실패',e)}
 }
 function paintHome(){
  const hub=get('hub');if(!hub)return;
@@ -6731,7 +6731,7 @@ function paintIntro(m){
    });
  }
 }
-/* v5.9.146: demo v2 summary cards only use the current native DOM and saved stock counts.
+/* v5.9.147: demo v2 summary cards only use the current native DOM and saved stock counts.
    Never generate sample prices, orders or fills; never edit an order or record. */
 function wm131Summary(m){
  const intro=get('wm130Intro');if(!intro||state()!=='orders')return;
@@ -6829,6 +6829,7 @@ window.wm130Kind=m=>{
 window.wm130Go=function(id){
  if(!menu.some(x=>x[0]===id))return;
  if(id==='home'){wm130Kind('home');return}
+ if(id==='analysis'){wm130MoreAction('analysis');return}
  if(id==='more'){more=!more;renderShell();return}
  more=false;
  if(kind()==='home')wm130Kind(lastKind);
@@ -6872,7 +6873,7 @@ function styleBasic(){
    s=doc.createElement('style');s.id='wm132BasicCSS';
    s.textContent=`html,body{height:auto!important;min-height:0!important;overflow-y:visible!important}body{font-size:14px!important;background:#f3f6fa!important;margin:0!important;padding:0!important}#tabs,.basic-sub,#wm128Sim_basic{display:none!important}#app{height:auto!important;min-height:0!important;overflow:visible!important;padding:10px 11px 18px!important}#app section,#app .card{border:1px solid #dce6ef!important;border-radius:14px!important;background:#fff!important;margin:8px 0!important;padding:12px!important;box-shadow:0 2px 9px #17365c0c!important}#app h2{font-size:17px!important}#app button{min-height:43px!important;border-radius:9px!important}#app input,#app select{min-height:42px!important;font-size:14px!important}#app .wm128Mode{background:#f6faff!important}`;
    doc.head.appendChild(s);
-   // v5.9.146: visual typography upgrade only, never alter iframe handlers or engine.
+   // v5.9.147: visual typography upgrade only, never alter iframe handlers or engine.
    let r=doc.getElementById('wm133ReadableCSS');
    if(!r){r=doc.createElement('style');r.id='wm133ReadableCSS';r.textContent=`@media(max-width:760px){body{font-size:16px!important;line-height:1.52!important}#app{font-size:15px!important}#app p,#app label,#app small,#app summary{font-size:13px!important;line-height:1.52!important}#app button,#app select,#app input,#app textarea{font-size:14px!important;min-height:43px!important}#app h2{font-size:19px!important}#app h3{font-size:17px!important}}`;doc.head.appendChild(r)}
 
@@ -6906,7 +6907,7 @@ function mount(){
  header.insertAdjacentHTML('afterend','<div id="wm132SimTop" hidden aria-label="독립 모의운용 화면"></div>');
  document.body.insertAdjacentHTML('beforeend','<nav id="wm130Dock" aria-label="모바일 주요 메뉴"></nav><section id="wm130More" hidden aria-label="더보기 메뉴"></section>');
  get('basicFrame')?.addEventListener('load',()=>{styleBasic();renderShell()});
- // v5.9.146: mobile address-bar show/hide fires resize while scrolling.
+ // v5.9.147: mobile address-bar show/hide fires resize while scrolling.
   // Leave navigation/summary DOM intact unless the layout actually changes between mobile and desktop.
   let wm138MobileLayout=mobile();
   window.addEventListener('resize',()=>{
@@ -6922,10 +6923,10 @@ render=function(){previous();renderShell()};
 const previousBasic=window.wm126BasicPaint;
 window.wm126BasicPaint=function(){previousBasic?.();if(mobile()&&kind()==='basic'){styleBasic();renderShell()}};
 try{renderShell()}catch(_){ }
-window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.146'})
+window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.147'})
  const wm133TitleElement=document.querySelector('title');
  if(wm133TitleElement){
-   const desired='풍차돌리기 v5.9.146';
+   const desired='풍차돌리기 v5.9.147';
    const fix=()=>{if(wm133TitleElement.textContent!==desired)wm133TitleElement.textContent=desired};
    new MutationObserver(fix).observe(wm133TitleElement,{childList:true,characterData:true,subtree:true});fix();
  }
@@ -7147,7 +7148,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.146'})
 </style>
 
 <style id="wm134Readability">
-/* v5.9.146: MOBILE READABILITY ONLY. No strategy, quotes, persistence or trade handlers. */
+/* v5.9.147: MOBILE READABILITY ONLY. No strategy, quotes, persistence or trade handlers. */
 @media (max-width:760px) {
   body.wm130Ready {font-size:15px!important;line-height:1.55!important;-webkit-text-size-adjust:100%}
   body.wm130Ready #main, body.wm130Ready #hub {line-height:1.55;overflow-wrap:break-word}
@@ -7230,7 +7231,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.146'})
 
 </style>
 <script id="wm134ChildReadability">
-/* v5.9.146 visual typography for native embedded screens only; no trading-state mutations. */
+/* v5.9.147 visual typography for native embedded screens only; no trading-state mutations. */
 (function(){
  'use strict';
  const childCSS=`@media(max-width:760px){
@@ -7307,7 +7308,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.146'})
 
 </script>
 
-<style id="wm135OperationsStyle">/* v5.9.146 compact mobile operation panel and settings accordion */
+<style id="wm135OperationsStyle">/* v5.9.147 compact mobile operation panel and settings accordion */
 @media(max-width:760px){
 .wm135Panel{background:#fff!important;border:1px solid #cadae7!important;border-radius:14px!important;padding:13px!important;box-shadow:0 2px 8px #103b620c!important;margin:10px 0 14px!important}
 .wm135Heading{display:flex;justify-content:space-between;gap:8px;align-items:center}.wm135Heading h2{font-size:18px!important;margin:0!important}.wm135Heading>span{font-size:12px;color:#49637b}
@@ -7328,7 +7329,7 @@ button.wm135OldStep{display:none!important}
   .wm139IdlePreview{margin:9px 0;padding:10px;background:#eef5fd;border-radius:9px;color:#254765}
 }
 </style>
-<script id="wm135OperationsJs">/* v5.9.146 — mobile operations/readability layer. Existing trade price rules, fills,
+<script id="wm135OperationsJs">/* v5.9.147 — mobile operations/readability layer. Existing trade price rules, fills,
    simulation engines and storage keys are preserved. Only the explicitly confirmed
    CC sell-phase size cap changes unfilled slots; completed fills remain immutable. */
 (function(){
@@ -7345,7 +7346,7 @@ function ready135(k){const s=signal(k);const age=age135(s.last?.[0]);return date
 function hasSchedule135(k){try{return (S.schedule?.[k]||[]).some(x=>x.confirmed&&x.source&&x.exDate>=date)}catch(_){return false}}
 function ratio135(k){const b=book(k),basic=Number(S.config?.[k]?.ratio??defaults(k).ratio),now=Number(active(k).ratio),reserve= b.phase==='idle'&&b.flex583&&Number.isFinite(Number(b.flex583.ratio))?Number(b.flex583.ratio):null;return {basic,now,reserve}}
 function status135(k){let s=signal(k),b=book(k),d=s.last?.[0],old=age135(d),recent=ready135(k),q=requestLog[k],log=q?.state==='success'?'조회 성공':q?.state==='failure'?'조회 실패':(S.data?.[k]?.daily?.length?'저장 자료':'내장 자료');let quote=recent?'정상 기준일':!d?'확정 종가 없음':'기준일 확인 필요';return {d,old,quote,log,detail:q?.detail||'',recent,ok: b.calendar===date,confirm:!!b.confirmed,schedule:hasSchedule135(k),phase:b.phase||'idle'};}
-// v5.9.146: non-mutating explanation of why a sell candidate is absent.
+// v5.9.147: non-mutating explanation of why a sell candidate is absent.
 // This does NOT override plan(), start a round, alter confirmations, or submit orders.
 function diagnose137(k){
  const b=book(k),s=signal(k),p=plan(k),c=active(k);
@@ -7380,7 +7381,7 @@ function renderOrder135(){
   const warn=r.now!==r.basic||r.reserve!==null;
    const expected138=b.phase==='sell'&&Number(b.sold||0)===0?split(Math.floor(b.qty*r.now/100),active(k).ns):null;
    const needsRebalance138=!!(expected138&&!b.pendingEnd&&expected138.length===(b.slots||[]).length&&expected138.some((q,i)=>q!==Number(b.slots[i]||0)));
-   // v5.9.146: reset is offered ONLY for a sell-phase round with no recorded fills and no cash movement.
+   // v5.9.147: reset is offered ONLY for a sell-phase round with no recorded fills and no cash movement.
    // A previous round's completed fills are never changed by this operation.
    const resetEligible139=b.phase==='sell'&&Number(b.sold||0)===0&&Number(b.gross||0)===0
       &&Math.abs(Number(b.cash||0)-Number(b.openCash??b.cash??0))<0.000001
@@ -7510,7 +7511,7 @@ window.wm135ChangeRatio=function(k){
   if(newRemaining>oldRemaining)return alert('기존 잔여 분할보다 수량이 증가합니다. 다음 회차에서 변경해 주세요.');
    if(!confirm(`기존 체결 ${sold}주는 유지합니다.\n비중 ${r.now}% → ${v}%\n목표 총매도 ${cap}주 / 앞으로 매도할 최대 잔량 ${newRemaining}주\n잔여 차수는 균등하게 다시 배분됩니다. (실제 주문가·차등 지정가는 기존 전략 유지)\n\n실제 증권사에 등록한 기존 미체결 매도 주문을 모두 취소했으며 취소 완료를 확인했습니까? 확인 후에만 잔여 수량을 재배분합니다.`))return;
   if(!snapshot38())return;
-   // v5.9.146: rebalance ALL unfilled tiers, not just trim later tiers.
+   // v5.9.147: rebalance ALL unfilled tiers, not just trim later tiers.
    // Example: SOL 919 shares, 10%, 5 tiers, zero fills => 18/18/18/18/19 (NOT 55/36/0/0/0).
    // Existing actual sell fills remain permanently recorded and completed tiers are never reopened.
    const previousSlots=Array.isArray(b.slots)?b.slots:[];
@@ -7537,7 +7538,7 @@ window.wm135ChangeRatio=function(k){
  S.config[k]={...(S.config[k]||{}),ratio:v};delete b.flex583;
  save();render();
 };
-// v5.9.146: User-initiated reset of ONE unfilled covered-call round.
+// v5.9.147: User-initiated reset of ONE unfilled covered-call round.
 // Zero fills are established from both aggregate fields and current-round history.
 // No stock holding, actual cash, previous completed history or algorithm setting is deleted.
 window.wm139ResetZeroFill=function(k){
@@ -7583,7 +7584,7 @@ function collapse135(container,selector=':scope > section'){
    // Re-running the settings setup must never close a panel opened by the user.
   s.querySelectorAll('details[open]').forEach(el=>el.open=false);
   }
-  // v5.9.146: close native detail groups ONLY on their initial accordion setup.
+  // v5.9.147: close native detail groups ONLY on their initial accordion setup.
   // Do not reset user-expanded stocks on resize, scroll, tab-bar redraw or viewport changes.
   }
 }
@@ -7646,7 +7647,7 @@ function general135(){
  </section>`;
  hub.insertAdjacentHTML('afterbegin',box);
 }
-// v5.9.146: accordion snapshot is UI-only. It never reads or writes strategy state.
+// v5.9.147: accordion snapshot is UI-only. It never reads or writes strategy state.
 function wm136Context(){
  if(!mob())return null;
  if(mode==='cc'&&tab===2)return {name:'cc-settings',root:by('main'),selector:':scope > section'};
@@ -7785,7 +7786,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 <script id="wm140RatioUI">
-/* v5.9.146 — same visual reference/working allocation vocabulary for three strategies.
+/* v5.9.147 — same visual reference/working allocation vocabulary for three strategies.
    READ ONLY annotations; all trading, persistence and ratio-setting actions still use the existing engines.
    Recommendation values: covered call 30% from defaults(k); general per-item from GSEED;
    basic per strategy from preset56. Never treat these as an instruction to trade. */
@@ -7878,7 +7879,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="wm142Style">
-/* v5.9.146 - Single consistent mobile operation language; native engines remain untouched. */
+/* v5.9.147 - Single consistent mobile operation language; native engines remain untouched. */
 @media(max-width:760px){
   body.wm130Ready {--wm142-bg:#f4f7fb;--wm142-ink:#19364e;--wm142-sub:#506880;--wm142-line:#dce6f0;--wm142-accent:#225b82;}
   .wm142Unified{box-sizing:border-box;margin:10px 11px 14px;padding:15px 13px 16px;border:1px solid var(--wm142-line);border-radius:16px;background:#fff;color:var(--wm142-ink);box-shadow:0 3px 15px #18375e0e;scroll-margin-top:16px}
@@ -7962,7 +7963,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(min-width:761px){.wm143Unified .wm143Cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wm143Card{padding:14px;border:1px solid #d9e4ee;border-radius:12px}.wm143Filters button{margin:4px;padding:8px}.wm143Graph{width:100%}.wm143Metrics{display:flex;gap:12px}}
 </style>
 <script id="wm142Script">
-/* v5.9.146 — unified mobile screens and read-only order previews.
+/* v5.9.147 — unified mobile screens and read-only order previews.
  * Existing windmill engines, transaction data, storage keys, trading thresholds,
  * filled orders and simulation journals are not rewritten by this adapter. */
 (function(){
@@ -8050,7 +8051,7 @@ function summaryBasic(){
  return {list:[{name:a.name||a.ticker||'SOXL',code:a.ticker||'SOXL',status:'원본 주문표 확인',tone:'warn',date:day||'미확인',ratio,baseRatio:ratio,referenceRatio:ref,qty:null,quote:'원본 주문표 참조',note,action:'wm130MoreAction(\'settings\')',actionLabel:'운용 설정',reference:true}],sell:null,buy:null,pending:1,known:false,source:'기본풍차 내부 주문표 · 조회 상태는 원본 화면에서 확인',hint:'기본풍차는 기존 엔진의 주문표를 그대로 사용합니다. 미확인 주문을 0건으로 표시하지 않습니다.'};
 }
 function viewName(m){return m==='cc'?'국내 커버드콜풍차':m==='general'?'국내 일반풍차':'기본풍차 · SOXL'}
-/* v5.9.146 consolidated order / position / chart / reference-signal read-only view.
+/* v5.9.147 consolidated order / position / chart / reference-signal read-only view.
   No strategy parameters, fills, stored positions or plan calculations are modified here. */
 let wm143Filter='orders',wm143ChartKey='',wm143Rows=[],wm143Mode='cc';
 const wm143Safe=s=>escape(s==null?'':String(s));
@@ -8082,6 +8083,94 @@ function wm143Sparkline(rows,targets=[]){
  const levels=targets.filter(n=>Number.isFinite(n)&&n>0).slice(0,3).map((n,i)=>`<line x1="8" x2="308" y1="${Y(n).toFixed(1)}" y2="${Y(n).toFixed(1)}" stroke="#db8733" stroke-dasharray="5 4" stroke-width="1.5"><title>전략 계산 주문가 ${wm143Num(n)}</title></line>`).join('');
  return `<svg class="wm143Graph" viewBox="0 0 318 112" role="img" aria-label="저장된 최근 ${arr.length}거래일 종가 추이"><rect x="0" y="0" width="318" height="112" fill="#f7fafe" rx="8"/>${levels}<polyline points="${pts}" fill="none" stroke="#2166b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm143Small">최근 ${arr.length}거래일 · 시작 ${wm143Num(arr[0])} → 마지막 ${wm143Num(arr.at(-1))}${targets.length?' · 주황 점선은 계산 주문가':''}</div>`;
 }
+/* v5.9.147 — restore full position and ten completed close records in each stock's own card.
+   Display-only: does not write to S, G, local engine journals or quote caches. */
+const wm147Pct = n=>Number.isFinite(n)?((n>0?'+':'')+n.toFixed(2)+'%'):'—';
+function wm147Closes(x,m,d){
+ const code=String(x.code||''),market=m==='basic'?'US':'KR',key=market+':'+code;
+ let a=null;try{a=G.items?.find(z=>String(z.id)===String(x.stockId))}catch(_){}
+ const basic=m==='basic'?get('basicFrame')?.contentWindow?.wm126BasicState?.()?.item:null;
+ const candidates=[d.rows];
+ try{candidates.push(pdCache?.get(key)?.rows)}catch(_){}
+ try{
+   if(m==='cc')candidates.push(S.data?.[code]?.daily,BASE?.[code]?.daily);
+   if(m==='general'){
+     const saved=gbData28?.items?.find(z=>String(z.code||z.symbol||z.key||'').replace('KR:','')===code);
+     candidates.push(saved?.daily,S.data?.[code]?.daily,BASE?.[code]?.daily);
+   }
+   if(m==='basic')candidates.push(basic?.quote?.daily);
+ }catch(_){}
+ let latest=[];
+ for(const source of candidates){
+   if(!Array.isArray(source)||!source.length)continue;
+   let rows=[];try{rows=typeof pdRows==='function'?pdRows(source):source}catch(_){rows=source}
+   const unique=new Map();
+   for(const r of rows){if(!Array.isArray(r)||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(r[0]||'')))continue;
+     const p=Number(r[4]);if(!(Number.isFinite(p)&&p>0))continue;
+     try{if(typeof pd516Allowed==='function'&&!pd516Allowed(r[0],pd516Session(market)))continue}catch(_){}
+     unique.set(r[0],[r[0],p]);}
+   const cleaned=[...unique.values()].sort((a,b)=>a[0].localeCompare(b[0]));
+   if(cleaned.length&&(latest.length===0||cleaned.at(-1)[0]>latest.at(-1)[0] ||(cleaned.at(-1)[0]===latest.at(-1)[0]&&cleaned.length>latest.length)))latest=cleaned;
+ }
+ return latest;
+}
+function wm147Position(x,m,d){
+ const unit=m==='basic'?'USD':'원';let q=d.qty!=null&&Number.isFinite(Number(d.qty))?Number(d.qty):null;
+ let avg=null,cash=null,account=x.account||'',ledger=null,id=x.code;
+ try{
+  if(m==='cc'){const b=book(x.code);cash=Number.isFinite(Number(b.cash))?Number(b.cash):null;
+    const p=b.position317;if(Number(p?.avg)>0)avg=Number(p.avg);}
+  else if(m==='general'){
+    const a=G.items.find(z=>String(z.id)===String(x.stockId));id=a?.id||x.code;
+    cash=a?.cash!=null&&Number.isFinite(Number(a.cash))?Number(a.cash):null;
+    if(Number(a?.cost)>0&&Number(a?.initial)>0)avg=Number(a.cost)/Number(a.initial);
+  } else {
+    const st=get('basicFrame')?.contentWindow?.wm126BasicState?.();id=st?.item?.id||x.code;
+    cash=st?.cash!=null&&Number.isFinite(Number(st.cash))?Number(st.cash):null;
+    if(Number(st?.item?.avgCost)>0)avg=Number(st.item.avgCost);
+  }
+  if(typeof wm583Info==='function'){
+    const val=wm583Info(m,String(id));
+    if(val?.ledger?.registered&&!val.ledger.error){ledger=val.ledger;if(Number(val.ledger.avg)>0)avg=Number(val.ledger.avg)}
+  }
+ }catch(e){console.warn('종목별 원가 조회',e)}
+ const mark=Number(d.mark),hasMark=Number.isFinite(mark)&&mark>0;
+ const gain=avg>0&&hasMark&&q!=null?(mark-avg)*q:null;
+ const fmt=n=>n!=null&&Number.isFinite(Number(n))?wm143Num(n):'—';
+ const evalText=gain!=null?`${gain>=0?'+':''}${fmt(gain)} ${unit}`:'자료 부족';
+ const ledgerWarn=ledger?.mismatch?' · ⚠ 원가장부와 앱 보유수량 불일치':'';
+ return `<div class="wm147Position" aria-label="${wm143Safe(x.name)} 종목 현황">
+  <strong>보유·평단·현금 · 종목 현황</strong>
+  <div class="wm147Metrics"><div><small>보유수량</small><b>${q==null?'미확인':fmt(q)+'주'}</b></div><div><small>평균매입가</small><b>${avg>0?fmt(avg)+' '+unit:'미등록'}</b></div><div><small>전략 현금</small><b>${cash==null?'미확인':fmt(cash)+' '+unit}</b></div><div><small>참고 평가손익</small><b>${evalText}</b></div></div>
+  <small>기록 기준 보유수량 · 평단은 등록된 원가장부 우선 · 평가손익은 마지막 조회 가격 기준(수수료·분배금 제외)${wm143Safe(ledgerWarn)}. 실계좌와 대조하세요.</small>
+  <button type="button" onclick="wm147OpenLedger('${wm143Safe(m)}','${wm143Safe(String(id))}')">해당 종목 보유평단·원가장부 확인</button>
+ </div>`;
+}
+window.wm147OpenLedger=function(m,id){
+ if(typeof wm583Open!=='function')return alert('보유평단 장부가 준비되지 않았습니다.');
+ wm583Open(m);
+ const sel=get('wm583Item');
+ if(sel&&[...sel.options].some(o=>o.value===String(id))){sel.value=String(id);sel.dispatchEvent(new Event('change',{bubbles:true}));}
+ else{const info=get('wm583Info');if(info)info.textContent='해당 종목의 원가장부 항목이 확인되지 않았습니다. 종목/계좌를 직접 선택해 주세요.';}
+};
+function wm147CloseTable(x,m,d){
+ const a=wm147Closes(x,m,d),latest=a.slice(-10),market=m==='basic'?'US':'KR',unit=market==='US'?'USD':'원',key='wm126_close:'+market+':'+x.code;
+ if(!latest.length)return '<div class="wm147NoCloses">최근 10거래일 종가 자료가 아직 없습니다. 시세 조회 후 다시 확인하세요. 현재 가격이나 임의 날짜를 채워 넣지 않습니다.</div>';
+ const hi=Math.max(...latest.map(z=>z[1])),lo=Math.min(...latest.map(z=>z[1]));
+ const pct=latest.length>1?(latest.at(-1)[1]/latest[0][1]-1)*100:NaN;
+ const body=latest.slice().reverse().map(z=>{
+  const j=a.findIndex(y=>y[0]===z[0]);const prev=a[j-1]?.[1];const ret=prev>0?(z[1]/prev-1)*100:NaN;
+  return `<tr><td>${wm143Safe(z[0])}</td><td>${wm143Num(z[1])} ${unit}</td><td class="${ret<0?'wm147Down':ret>0?'wm147Up':''}">${wm147Pct(ret)}</td></tr>`;
+ }).join('');
+ let opened=false;try{opened=localStorage.getItem(key)==='1'}catch(_){}
+ return `<div class="wm126Close wm147Closes" data-key="${wm143Safe(key)}"><details ${opened?'open':''} ontoggle="wm126ToggleClose(this)">
+   <summary>최근 ${latest.length}거래일 종가 보기 <small>마지막 확정 기준일 ${wm143Safe(latest.at(-1)[0])} · ${wm143Num(latest.at(-1)[1])} ${unit}</small></summary>
+   <div class="wm147Scroll"><table><thead><tr><th>날짜</th><th>종가</th><th>전일 등락률</th></tr></thead><tbody>${body}</tbody></table></div>
+   <div class="wm147Extrema"><span>최고 <b>${wm143Num(hi)} ${unit}</b></span><span>최저 <b>${wm143Num(lo)} ${unit}</b></span><span>누적 변동률 <b>${wm147Pct(pct)}</b></span></div>
+   <small>표시 첫날 대비 마지막 날 · 배당·수수료·환율 미반영. 10일 미만이면 저장된 거래일만 표시합니다.</small>
+ </details></div>`;
+}
+function wm147StockDetails(x,m,d){return wm147Position(x,m,d)+wm147CloseTable(x,m,d)}
 function wm143Row(x,i,m){
  const id=m+':'+i,expand=wm143ChartKey===id,has=x.tone==='sell'||x.tone==='buy';const d=wm143NativeData(x,m,expand);
  const status=x.tone==='warn'?'확인 필요':x.tone==='sell'?'매도 예정':'매수·회수 예정';
@@ -8100,7 +8189,7 @@ function wm143Row(x,i,m){
   <div class="wm143Signal"><strong>차트·시그널</strong><span>${wm143Safe(d.signal||'미확인')}</span></div>
   <div class="wm143Actions">${x.action?`<button type="button" onclick="wm143ChangeRatio(${i})">비중 변경</button>`:''}<button type="button" onclick="wm143ToggleChart(${i})">${expand?'차트 접기':'차트·상태 보기'}</button>${m==='general'&&has?`<button type="button" class="wm143Accent" onclick="wm145CopyGeneral(${i})">주문 참고정보 복사</button><button type="button" class="wm145Filled" onclick="wm145RecordGeneral(${i})">체결 입력</button>`:m==='basic'?`<button type="button" onclick="wm143OpenTrade(${i})">주문 확인</button><button type="button" class="wm145Filled" onclick="wm145RecordBasic(${i})">체결 입력</button>`:''}</div>
   <details class="wm145Advanced"><summary>고급 주문·체결 · 정정 기능</summary><button type="button" onclick="wm143OpenTrade(${i})">기존 원본 화면 열기</button><small>특수 전략·지난 체결 정정은 기존 전략 화면에서 처리합니다.</small></details>
-  ${expand?`<div class="wm143Expanded"><strong>가격 추이 · 참고 신호</strong><p>${wm143Safe(d.signalNote||'')}</p>${wm143Sparkline(d.rows,chartTargets)}<div class="wm143Details"><span>추천 비중 ${Number.isFinite(x.referenceRatio)?wm143Num(x.referenceRatio)+'%':'—'}</span><span>저장 비중 ${Number.isFinite(x.baseRatio)?wm143Num(x.baseRatio)+'%':'—'}</span><span>현재 상태 ${wm143Safe(d.phase||'—')}</span></div><button type="button" onclick="wm144OpenChart(${i})">이 종목 상세차트</button><button type="button" onclick="wm144OpenSignal(${i})">이 종목 상세 시그널</button></div>`:''}
+  ${expand?`<div class="wm143Expanded"><strong>가격 추이 · 참고 신호</strong><p>${wm143Safe(d.signalNote||'')}</p>${wm143Sparkline(d.rows,chartTargets)}${wm147StockDetails(x,m,d)}<div class="wm143Details"><span>추천 비중 ${Number.isFinite(x.referenceRatio)?wm143Num(x.referenceRatio)+'%':'—'}</span><span>저장 비중 ${Number.isFinite(x.baseRatio)?wm143Num(x.baseRatio)+'%':'—'}</span><span>현재 상태 ${wm143Safe(d.phase||'—')}</span></div><button type="button" onclick="wm144OpenChart(${i})">이 종목 상세차트</button><button type="button" onclick="wm144OpenSignal(${i})">이 종목 상세 시그널</button></div>`:''}
  </article>`;
 }
 function ordersPanel(ctx){
@@ -8166,7 +8255,7 @@ function wm143CopyLines(xs){
 window.wm143CopyOne=function(i){const x=wm143Rows[i];if(x)wm143CopyText(wm143CopyLines([x]))};
 window.wm143CopyAll=function(){const s=summaryCc();wm143CopyText(wm143CopyLines(s.list))};
 
-/* v5.9.146 — direct order-card copy / execution-entry UI.
+/* v5.9.147 — direct order-card copy / execution-entry UI.
    All executed fills are delegated to the EXISTING strategy functions. No broker orders. */
 function wm145CCCandidate(k,tier){
  if(context()?.m!=='cc'||context()?.tab!=='orders')return null;
@@ -8282,7 +8371,7 @@ window.wm145RecordBasic=function(i){
 };
 
 
-/* v5.9.146: one-to-one stock selection for the existing chart and signal screens.
+/* v5.9.147: one-to-one stock selection for the existing chart and signal screens.
    Read-only navigation. The windmill strategies and fill/storage flows are unchanged. */
 let wm144ReturnState=null;
 function wm144Resolve(i){
@@ -8311,7 +8400,7 @@ function wm144AddChartBack(d){
  const root=document.getElementById('pdRoot');
  const back=root?.querySelector('.pdHead button');
  if(!back||root.hidden)return false;
- back.textContent='← 오늘 주문';back.removeAttribute('onclick');
+ back.textContent='← 주문으로';const title=root.querySelector('.pdHead b');if(title)title.textContent='종목별 상세차트';back.removeAttribute('onclick');
  back.onclick=()=>{pdClose();wm144RestoreOrders()};
  return true;
 }
@@ -8401,8 +8490,71 @@ window.wm144OpenSignal=function(i){
  setTimeout(choose,60);
 };
 
+/* v5.9.147 — paged, read-only history explorer; native ledgers remain authoritative. */
+let wm147RecordStock='all',wm147RecordPage=0,wm147NativeRecords=false;
+function wm147History(ctx){
+ const list=[],opts=[];let rounds=0;
+ const append=(record,name,code,account,idx,kind)=>{
+   const q=Number(record?.q),p=Number(record?.p);
+   list.push({kind,stock:idx,name,code,account:account||'',day:String(record?.date||record?.day||record?.d||''),
+    side:String(record?.side||''),q:Number.isFinite(q)?q:null,p:Number.isFinite(p)?p:null,
+    round:record?.round??record?.roundId??record?.no??null});
+ };
+ try{
+  if(ctx.m==='cc')for(const [code,name] of defs){
+   const stock='cc:'+code,b=book(code);opts.push({id:stock,label:name});
+   const history=Array.isArray(b.history)?b.history:[];
+   for(const h of history)append(h,name,code,'',stock,'fill');
+   rounds+=(b.phase&&b.phase!=='idle'?1:0);
+  }
+  if(ctx.m==='general')for(const a of G.items||[]){
+   const stock='g:'+String(a.id),name=a.name||a.code;
+   opts.push({id:stock,label:name+(a.account?' · '+a.account:'')});
+   for(const h of a.history||[])append(h,name,a.code,a.account,stock,'fill');
+  }
+  if(ctx.m==='basic'){
+   const a=get('basicFrame')?.contentWindow?.wm126BasicState?.()?.item;
+   if(a){const stock='basic:'+String(a.id||a.ticker),name=a.name||a.ticker||'SOXL';
+     opts.push({id:stock,label:name});
+     for(const r of a.rounds||[]){
+       rounds++;
+       const date=r.placedDate||r.startDate||r.day||'';
+       append({day:date,side:'round',no:r.no??r.id,q:null,p:null},name,a.ticker,'',stock,'round');
+     }
+   }
+  }
+ }catch(e){console.warn('회차기록 요약 표시',e)}
+ // Stable ordering: newest dated records first; undated basic rounds in stored reverse order.
+ list.reverse().sort((a,b)=>String(b.day).localeCompare(String(a.day)));
+ return {list,opts,rounds};
+}
+function wm147RecordsPanel(ctx){
+ const data=wm147History(ctx), PAGE=20;
+ if(wm147RecordStock!=='all'&&!data.opts.some(x=>x.id===wm147RecordStock)){wm147RecordStock='all';wm147RecordPage=0;}
+ const matches=wm147RecordStock==='all'?data.list:data.list.filter(x=>x.stock===wm147RecordStock);
+ const pageCount=Math.max(1,Math.ceil(matches.length/PAGE));wm147RecordPage=Math.min(Math.max(0,wm147RecordPage),pageCount-1);
+ const offset=wm147RecordPage*PAGE;
+ const excerpt=matches.slice(offset,offset+PAGE);
+ const labels={sell:'매도',buy:'매수·회수',reinvest:'재투자',close:'회차 완료',round:'저장 회차'};
+ const opts=[{id:'all',label:'전체 종목'},...data.opts];
+ return `<aside id="wm142Context" class="wm142Context wm147Records" aria-label="회차·체결 기록 검색">
+  <strong>회차기록 · 종목별 조회</strong><p>${wm143Safe(viewName(ctx.m))} · 기록 ${data.list.length}건${ctx.m==='basic'?' (저장 회차 수)':ctx.m==='cc'?' (진행 중인 회차 별도)':''} · ${ctx.sim?'모의':'실전'} 원장</p>
+  <p>실제 체결만 기존 원장에 누적되며 자동 삭제되지 않습니다. 아래는 <b>조회 전용 20건씩 표시</b>하는 목록입니다. 원본 내역·수정·삭제는 별도 버튼에서 이용하세요.</p>
+  <label class="wm147FilterLabel" for="wm147RecordSelect">종목 선택</label>
+  <select id="wm147RecordSelect" aria-label="회차 기록 종목 필터" onchange="wm147SelectRecord(this.value)">${opts.map(o=>`<option value="${wm143Safe(o.id)}" ${o.id===wm147RecordStock?'selected':''}>${wm143Safe(o.label)}</option>`).join('')}</select>
+  <div class="wm147RecordMeta">${matches.length}건 중 ${matches.length?offset+1:0}~${Math.min(offset+PAGE,matches.length)}건 표시</div>
+  <div class="wm147RecordRows">${excerpt.length?excerpt.map(h=>`<div class="wm147RecRow"><div><b>${wm143Safe(h.name)}</b><small>${wm143Safe(h.account||h.code)} · ${wm143Safe(h.day||'날짜 미기록')}</small></div><div><b>${wm143Safe(labels[h.side]||h.side||'기록')}</b><small>${h.round!=null?'회차 '+wm143Safe(h.round)+' · ':''}${h.q!=null?wm143Num(h.q)+'주':''}${h.p!=null?' · '+wm143Num(h.p)+(ctx.m==='basic'?' USD':'원'):''}</small></div></div>`).join(''):'<p>이 종목에 저장된 기록이 없습니다.</p>'}</div>
+  <div class="wm147Pager"><button type="button" onclick="wm147RecordMove(-1)" ${wm147RecordPage<=0?'disabled':''}>이전 20건</button><span>${wm147RecordPage+1} / ${pageCount} 페이지</span><button type="button" onclick="wm147RecordMove(1)" ${wm147RecordPage>=pageCount-1?'disabled':''}>다음 20건</button></div>
+  <button type="button" class="wm147NativeButton" onclick="wm147ToggleNativeRecords()">${wm147NativeRecords?'원본 회차·체결 기록 접기':'원본 전체 회차·체결 입력·정정 펼치기'}</button>
+  <small>저장 용량과 장기간 기록 보호를 위해 더보기 → 전체 백업·복원에서 JSON을 정기적으로 보관하세요. 이 목록은 데이터를 삭제하지 않습니다.</small>
+ </aside>`;
+}
+window.wm147SelectRecord=function(v){wm147RecordStock=String(v);wm147RecordPage=0;paint()};
+window.wm147RecordMove=function(delta){wm147RecordPage+=Number(delta)||0;paint()};
+window.wm147ToggleNativeRecords=function(){wm147NativeRecords=!wm147NativeRecords;document.body.classList.toggle('wm147RecordsCompact',!wm147NativeRecords);paint()};
 function contextPanel(ctx){
  if(!['stocks','records','settings','sim'].includes(ctx.tab))return '';
+ if(ctx.tab==='records')return wm147RecordsPanel(ctx);
  let size=0,fill=0,name='';
  try{
   if(ctx.m==='cc'){size=defs.length;fill=defs.reduce((n,[k])=>n+(book(k).history||[]).filter(h=>['sell','buy','reinvest'].includes(h.side)).length,0)}
@@ -8416,9 +8568,10 @@ function contextPanel(ctx){
 function paint(){
  if(rendering)return;
  const ctx=context();
- if(!ctx||ctx.m==='home'){document.body.classList.remove('wm142CompactOrders','wm142ShowNative');get('wm142Unified')?.remove();get('wm142Context')?.remove();lastPage='';return}
+ if(!ctx||ctx.m==='home'){document.body.classList.remove('wm142CompactOrders','wm142ShowNative','wm147RecordsCompact');get('wm142Unified')?.remove();get('wm142Context')?.remove();lastPage='';return}
  const key=ctx.m+':'+ctx.tab+':'+(ctx.sim?'sim':'real');
- if(lastPage!==key){nativeOpen=false;showAllRows=false;wm143Filter='orders';wm143ChartKey='';lastPage=key}
+ if(lastPage!==key){nativeOpen=false;showAllRows=false;wm143Filter='orders';wm143ChartKey='';wm147RecordPage=0;wm147RecordStock='all';wm147NativeRecords=false;lastPage=key}
+ document.body.classList.toggle('wm147RecordsCompact',ctx.tab==='records'&&!wm147NativeRecords);
  const orders=ctx.tab==='orders';
  document.body.classList.toggle('wm142CompactOrders',orders);
  document.body.classList.toggle('wm142ShowNative',orders&&nativeOpen);
@@ -8491,14 +8644,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <script id="wm146BrowserBack">
-/* v5.9.146 — Android browser/PWA Back gesture navigation bridge.
+/* v5.9.147 — Android browser/PWA Back gesture navigation bridge.
  * UI navigation only: no positions, settings, orders, fills, strategy calculations,
  * saved schemas or external endpoints are changed. */
 (function () {
   'use strict';
   if (window.__wm146BackInstalled) return;
   window.__wm146BackInstalled = true;
-  const VER = '5.9.146';
+  const VER = '5.9.147';
   const get = id => document.getElementById(id);
   const onMobile = () => window.matchMedia('(max-width:760px)').matches;
   const safeNum = v => Number.isFinite(Number(v)) ? Math.max(0, Number(v)) : 0;
@@ -8710,3 +8863,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+
+<style id="wm147UiCSS">
+@media(max-width:760px){
+  /* Five bottom actions, no secondary bottom navigation. */
+  body.wm130Ready #wm130Dock{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding-inline:4px!important}
+  body.wm130Ready #wm130Dock button{font-size:11.5px!important;letter-spacing:-.25px!important;white-space:normal!important;line-height:1.2!important;min-height:72px!important;overflow-wrap:anywhere;padding:5px 1px!important}
+  body.wm130Ready #wm130Dock button span{display:block;max-width:100%;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  body.wm130Ready #pdRoot{z-index:20000!important;overscroll-behavior:contain;overflow-x:hidden!important;padding-top:8px!important}
+  body.wm130Ready #pdRoot .pdHead{position:static!important;top:auto!important;z-index:auto!important;min-height:44px!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin:0 auto 8px!important;padding:3px 0 8px!important;max-width:760px!important;border-bottom:1px solid #d5e2eb!important}
+  body.wm130Ready #pdRoot .pdHead button{font-size:14px!important;min-height:40px!important;white-space:nowrap!important}
+  body.wm130Ready #pdRoot .pdHead b{font-size:15px!important;line-height:1.4!important;flex:1!important;min-width:0!important}
+  .wm147Position{border:1px solid #d5e4f0;background:#f5f9fd;border-radius:11px;padding:11px;margin:10px 0;display:grid;gap:8px}
+  .wm147Position>strong{font-size:14px}.wm147Position>small{color:#536e82;line-height:1.5;font-size:12px}
+  .wm147Metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .wm147Metrics>div{background:white;border:1px solid #e0eaf3;border-radius:8px;min-width:0;padding:9px 7px}
+  .wm147Metrics small{display:block;font-size:12px!important;color:#536f85}.wm147Metrics b{font-size:15px!important;line-height:1.4;display:block;overflow-wrap:anywhere}
+  .wm147Position button{min-height:42px!important;font-size:13px!important;margin:2px 0!important}
+  .wm147Closes{margin:9px 0!important}.wm147Closes summary{background:#edf5fb;border-radius:8px;padding:11px!important;font-size:14px!important}
+  .wm147Closes summary small{display:block;font-size:12px!important;color:#546e82;margin-top:3px}
+  .wm147Closes details{padding:0 0 8px}
+  .wm147Closes details>small{display:block;font-size:12px!important;color:#526b80;padding:5px}
+  .wm147Scroll{width:100%;overflow-x:auto;scrollbar-width:thin}
+  .wm147Scroll table{width:100%;border-collapse:collapse;font-size:12px!important}
+  .wm147Scroll th,.wm147Scroll td{padding:7px 4px!important;text-align:right;font-size:12px!important;white-space:nowrap;border-bottom:1px solid #e7eef4}
+  .wm147Scroll th:first-child,.wm147Scroll td:first-child{text-align:left}
+  .wm147Down{color:#a74332}.wm147Up{color:#166b9a}
+  .wm147Extrema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+  .wm147Extrema span{font-size:11px!important;background:#f0f5fa;padding:8px 3px;border-radius:8px;min-width:0}
+  .wm147Extrema b{font-size:13px!important;display:block;overflow-wrap:anywhere}
+  .wm147NoCloses{padding:10px;border:1px dashed #d5dfeb;border-radius:8px;color:#576d81;font-size:13px;margin:10px 0}
+  .wm147Records{gap:9px!important}
+  .wm147Records>strong{font-size:18px!important}.wm147Records>p{font-size:13px!important;line-height:1.55!important}
+  .wm147Records .wm147FilterLabel{font-size:13px!important;font-weight:700;color:#295172}
+  .wm147Records select{font-size:14px!important;width:100%;min-height:43px!important}
+  .wm147RecordMeta{font-size:13px!important;font-weight:700;color:#375775}
+  .wm147RecordRows{display:grid;gap:6px}
+  .wm147RecRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px;background:#f4f8fc;border:1px solid #dfe9f2;border-radius:9px}
+  .wm147RecRow b{font-size:13px!important;display:block;overflow-wrap:anywhere}.wm147RecRow small{font-size:12px!important;display:block;color:#63778a;overflow-wrap:anywhere}
+  .wm147Pager{display:flex;align-items:center;justify-content:space-between;gap:6px}.wm147Pager span{font-size:12px!important;white-space:nowrap}
+  .wm147Pager button{font-size:13px!important;min-width:0!important;min-height:42px!important;padding:6px!important;flex:1!important}
+  .wm147Records .wm147NativeButton{background:#1c5485!important;color:white!important;border-color:#1c5485!important;min-height:48px!important}
+  body.wm147RecordsCompact[data-wm130-mode="cc"] #main>section:not(#wm130Intro),
+  body.wm147RecordsCompact[data-wm130-mode="general"] #hub>section:not(#wm130Intro){display:none!important}
+  body.wm147RecordsCompact[data-wm130-mode="basic"] #basicFrame{display:none!important}
+  /* The read-only summary is an ASIDE, never hidden with native SECTION rules. */
+  body.wm147RecordsCompact #wm130Intro{display:none!important}
+}
+@media(max-width:355px){body.wm130Ready #wm130Dock button{font-size:10.5px!important}.wm147RecRow{grid-template-columns:1fr}}
+</style>
