@@ -1,5 +1,5 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풍차돌리기 v5.9.145</title><style>
-/* v5.9.145: mobile direct order-card actions */
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풍차돌리기 v5.9.146</title><style>
+/* v5.9.146: mobile direct order-card actions */
 .wm145OrderLine{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;border-bottom:1px solid #edf1f6}
 .wm145LineButtons{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end}
 .wm145LineButtons button{border:1px solid #bcd2e6;border-radius:9px;background:#edf5ff;color:#1b4c79;padding:8px 12px;font-size:14px;font-weight:700;min-height:42px;cursor:pointer}
@@ -4828,7 +4828,7 @@ function mountTime(){if(mode!=='general'||![1,2].includes(gt))return;const host=
 const oldrender=render;render=function(){const r=oldrender.apply(this,arguments);mountTime();return r};mountTime();
 })();
 </script>
- <script id="wmVersion118Display">(function(){const version='v5.9.145';let queued=false;const re=/\bv\d+(?:\.\d+){1,3}\b/g;function clean(root){const w=root.ownerDocument.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,textarea,input,pre,code'))continue;const t=n.nodeValue;const v=t.replace(re,version);if(t!==v)n.nodeValue=v;}}function normalize(){document.title='풍차 통합 '+version+' mobile';const h=document.querySelector('header h1 small');if(h&&h.textContent!==version)h.textContent=version;for(const root of document.querySelectorAll('header,main,#hub'))clean(root);for(const f of document.querySelectorAll('iframe')){try{if(f.contentDocument?.body){clean(f.contentDocument.body);f.contentDocument.title=f.contentDocument.title.replace(re,version);}}catch(e){}}}function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;normalize()})}}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('load',schedule,true);normalize();})();</script>
+ <script id="wmVersion118Display">(function(){const version='v5.9.146';let queued=false;const re=/\bv\d+(?:\.\d+){1,3}\b/g;function clean(root){const w=root.ownerDocument.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,textarea,input,pre,code'))continue;const t=n.nodeValue;const v=t.replace(re,version);if(t!==v)n.nodeValue=v;}}function normalize(){document.title='풍차 통합 '+version+' mobile';const h=document.querySelector('header h1 small');if(h&&h.textContent!==version)h.textContent=version;for(const root of document.querySelectorAll('header,main,#hub'))clean(root);for(const f of document.querySelectorAll('iframe')){try{if(f.contentDocument?.body){clean(f.contentDocument.body);f.contentDocument.title=f.contentDocument.title.replace(re,version);}}catch(e){}}}function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;normalize()})}}new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('load',schedule,true);normalize();})();</script>
 <style>.cc118tools{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px}.cc118tools button{flex:1 0 15%;min-width:42px;padding:7px 4px;font-size:13px}.cc118tools button[aria-pressed=true]{background:#16324f;color:white}.cc118range{width:100%;accent-color:#16324f;min-height:28px}.cc118note{font-size:13px;color:#526579;margin:5px 0}</style>
 <script id="cc118SettingsUI">
 (function(){
@@ -6503,7 +6503,7 @@ try{paintParent128()}catch(_){ }
 </script>
 
 <style id="wm130MobileCSS">
-/* v5.9.145: mobile-only presentation. Native engines, records and panels remain present. */
+/* v5.9.146: mobile-only presentation. Native engines, records and panels remain present. */
 @media (max-width:760px){
  body.wm130Ready{--wm130Ink:#172b42;--wm130Blue:#1556a4;--wm130Line:#dbe5f0;--wm130Soft:#f3f7fb;background:#f2f6fa;color:var(--wm130Ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom));font-size:15px;line-height:1.48}
  body.wm130Ready>header{display:block!important;padding:12px 14px 12px!important;background:#122d4e;color:#fff;border:0;box-shadow:0 3px 12px #153a5f22;position:relative;z-index:12}
@@ -6583,7 +6583,7 @@ try{paintParent128()}catch(_){ }
 }
 @media(max-width:355px){#wm130Quick button{font-size:10px}#wm130Dock button{font-size:10px}.wm130Kinds button{font-size:11px}body.wm130Ready section{padding:12px 9px}}
 @media(min-width:761px){#wm130Head,#wm130Quick,#wm130Dock,#wm130More{display:none!important}}
-/* v5.9.145 mobile refinement: native renderers set inline display=block;
+/* v5.9.146 mobile refinement: native renderers set inline display=block;
    the mobile reading order must explicitly override that inline property. */
 @media(max-width:760px){
  body.wm130Ready[data-wm130-mode="cc"] #main,
@@ -6625,7 +6625,7 @@ try{paintParent128()}catch(_){ }
 
 </style>
 <script id="wm130MobileUI">
-/* Windmill v5.9.145 MOBILE UI ONLY.
+/* Windmill v5.9.146 MOBILE UI ONLY.
    Original 36 scripts, all trade engines, fills, simulations and persisted schemas stay intact.
    New controls exclusively call pre-existing navigation and read-only view functions. */
 (function(){
@@ -6660,12 +6660,12 @@ function renderShell(){
  if(!mobile())return;
  try{
   const m=kind();if(m!=='home')lastKind=m;
-  document.title='풍차돌리기 v5.9.145';
+  document.title='풍차돌리기 v5.9.146';
   document.body.classList.add('wm130Ready');document.body.dataset.wm130Mode=m;
   document.body.classList.toggle('wm132SimActive',Boolean(wm132SimKind));
   document.body.dataset.wm132Sim=wm132SimKind||'';
   const top=get('wm130Head'),dock=get('wm130Dock');if(!top||!dock)return;
-  top.innerHTML=`<div class="wm130Brand wm132Brand"><strong>풍차돌리기</strong><span class="wm130Version">v5.9.145</span></div>
+  top.innerHTML=`<div class="wm130Brand wm132Brand"><strong>풍차돌리기</strong><span class="wm130Version">v5.9.146</span></div>
    <div class="wm130Kinds" role="group" aria-label="풍차 선택">${kinds.map(([id,label])=>`<button type="button" class="${m===id?'on':''}" ${m===id?'aria-current="page"':''} onclick="wm130Kind('${id}')">${label}</button>`).join('')}</div>
    ${m==='home'?'':`<div class="wm132ModeLine"><span class="wm132Current"><i class="wm132StatusDot"></i>${m==='basic'?'기본풍차 · SOXL':m==='cc'?'국내 커버드콜풍차':'국내 일반풍차'}<small>실전</small></span><button class="wm132SimLaunch" type="button" onclick="wm132OpenSim()">모의운용 열기 <span aria-hidden="true">↗</span></button></div>`}`;
   const current=state();
@@ -6676,7 +6676,7 @@ function renderShell(){
   if(simHead){simHead.hidden=!wm132SimKind;if(wm132SimKind)simHead.innerHTML=`<div class="wm132SimTopRow"><button type="button" onclick="wm132ReturnSim()">← 실전으로</button><div><strong>모의운용</strong><small>${wm132SimKind==='basic'?'기본풍차 · SOXL':'국내 일반풍차'} · 실전 원장과 분리</small></div></div>${wm132SimKind==='general'?`<div class="wm132SimNav">${[['stocks','종목 현황'],['orders','오늘 주문'],['records','회차기록']].map(([id,label])=>`<button class="${current===id?'on':''}" onclick="wm132SimNav('${id}')">${label}</button>`).join('')}</div>`:''}`;}
   if(m==='basic')styleBasic();
   if(m==='home')paintHome();else {paintIntro(m);if(m==='cc'||m==='general')wm131Summary(m);}
- }catch(e){console.warn('v5.9.145 공통 모바일 UI 표시 실패',e)}
+ }catch(e){console.warn('v5.9.146 공통 모바일 UI 표시 실패',e)}
 }
 function paintHome(){
  const hub=get('hub');if(!hub)return;
@@ -6731,7 +6731,7 @@ function paintIntro(m){
    });
  }
 }
-/* v5.9.145: demo v2 summary cards only use the current native DOM and saved stock counts.
+/* v5.9.146: demo v2 summary cards only use the current native DOM and saved stock counts.
    Never generate sample prices, orders or fills; never edit an order or record. */
 function wm131Summary(m){
  const intro=get('wm130Intro');if(!intro||state()!=='orders')return;
@@ -6872,7 +6872,7 @@ function styleBasic(){
    s=doc.createElement('style');s.id='wm132BasicCSS';
    s.textContent=`html,body{height:auto!important;min-height:0!important;overflow-y:visible!important}body{font-size:14px!important;background:#f3f6fa!important;margin:0!important;padding:0!important}#tabs,.basic-sub,#wm128Sim_basic{display:none!important}#app{height:auto!important;min-height:0!important;overflow:visible!important;padding:10px 11px 18px!important}#app section,#app .card{border:1px solid #dce6ef!important;border-radius:14px!important;background:#fff!important;margin:8px 0!important;padding:12px!important;box-shadow:0 2px 9px #17365c0c!important}#app h2{font-size:17px!important}#app button{min-height:43px!important;border-radius:9px!important}#app input,#app select{min-height:42px!important;font-size:14px!important}#app .wm128Mode{background:#f6faff!important}`;
    doc.head.appendChild(s);
-   // v5.9.145: visual typography upgrade only, never alter iframe handlers or engine.
+   // v5.9.146: visual typography upgrade only, never alter iframe handlers or engine.
    let r=doc.getElementById('wm133ReadableCSS');
    if(!r){r=doc.createElement('style');r.id='wm133ReadableCSS';r.textContent=`@media(max-width:760px){body{font-size:16px!important;line-height:1.52!important}#app{font-size:15px!important}#app p,#app label,#app small,#app summary{font-size:13px!important;line-height:1.52!important}#app button,#app select,#app input,#app textarea{font-size:14px!important;min-height:43px!important}#app h2{font-size:19px!important}#app h3{font-size:17px!important}}`;doc.head.appendChild(r)}
 
@@ -6906,7 +6906,7 @@ function mount(){
  header.insertAdjacentHTML('afterend','<div id="wm132SimTop" hidden aria-label="독립 모의운용 화면"></div>');
  document.body.insertAdjacentHTML('beforeend','<nav id="wm130Dock" aria-label="모바일 주요 메뉴"></nav><section id="wm130More" hidden aria-label="더보기 메뉴"></section>');
  get('basicFrame')?.addEventListener('load',()=>{styleBasic();renderShell()});
- // v5.9.145: mobile address-bar show/hide fires resize while scrolling.
+ // v5.9.146: mobile address-bar show/hide fires resize while scrolling.
   // Leave navigation/summary DOM intact unless the layout actually changes between mobile and desktop.
   let wm138MobileLayout=mobile();
   window.addEventListener('resize',()=>{
@@ -6922,10 +6922,10 @@ render=function(){previous();renderShell()};
 const previousBasic=window.wm126BasicPaint;
 window.wm126BasicPaint=function(){previousBasic?.();if(mobile()&&kind()==='basic'){styleBasic();renderShell()}};
 try{renderShell()}catch(_){ }
-window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.145'})
+window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.146'})
  const wm133TitleElement=document.querySelector('title');
  if(wm133TitleElement){
-   const desired='풍차돌리기 v5.9.145';
+   const desired='풍차돌리기 v5.9.146';
    const fix=()=>{if(wm133TitleElement.textContent!==desired)wm133TitleElement.textContent=desired};
    new MutationObserver(fix).observe(wm133TitleElement,{childList:true,characterData:true,subtree:true});fix();
  }
@@ -7147,7 +7147,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.145'})
 </style>
 
 <style id="wm134Readability">
-/* v5.9.145: MOBILE READABILITY ONLY. No strategy, quotes, persistence or trade handlers. */
+/* v5.9.146: MOBILE READABILITY ONLY. No strategy, quotes, persistence or trade handlers. */
 @media (max-width:760px) {
   body.wm130Ready {font-size:15px!important;line-height:1.55!important;-webkit-text-size-adjust:100%}
   body.wm130Ready #main, body.wm130Ready #hub {line-height:1.55;overflow-wrap:break-word}
@@ -7230,7 +7230,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.145'})
 
 </style>
 <script id="wm134ChildReadability">
-/* v5.9.145 visual typography for native embedded screens only; no trading-state mutations. */
+/* v5.9.146 visual typography for native embedded screens only; no trading-state mutations. */
 (function(){
  'use strict';
  const childCSS=`@media(max-width:760px){
@@ -7307,7 +7307,7 @@ window.addEventListener('load',()=>{document.title='풍차돌리기 v5.9.145'})
 
 </script>
 
-<style id="wm135OperationsStyle">/* v5.9.145 compact mobile operation panel and settings accordion */
+<style id="wm135OperationsStyle">/* v5.9.146 compact mobile operation panel and settings accordion */
 @media(max-width:760px){
 .wm135Panel{background:#fff!important;border:1px solid #cadae7!important;border-radius:14px!important;padding:13px!important;box-shadow:0 2px 8px #103b620c!important;margin:10px 0 14px!important}
 .wm135Heading{display:flex;justify-content:space-between;gap:8px;align-items:center}.wm135Heading h2{font-size:18px!important;margin:0!important}.wm135Heading>span{font-size:12px;color:#49637b}
@@ -7328,7 +7328,7 @@ button.wm135OldStep{display:none!important}
   .wm139IdlePreview{margin:9px 0;padding:10px;background:#eef5fd;border-radius:9px;color:#254765}
 }
 </style>
-<script id="wm135OperationsJs">/* v5.9.145 — mobile operations/readability layer. Existing trade price rules, fills,
+<script id="wm135OperationsJs">/* v5.9.146 — mobile operations/readability layer. Existing trade price rules, fills,
    simulation engines and storage keys are preserved. Only the explicitly confirmed
    CC sell-phase size cap changes unfilled slots; completed fills remain immutable. */
 (function(){
@@ -7345,7 +7345,7 @@ function ready135(k){const s=signal(k);const age=age135(s.last?.[0]);return date
 function hasSchedule135(k){try{return (S.schedule?.[k]||[]).some(x=>x.confirmed&&x.source&&x.exDate>=date)}catch(_){return false}}
 function ratio135(k){const b=book(k),basic=Number(S.config?.[k]?.ratio??defaults(k).ratio),now=Number(active(k).ratio),reserve= b.phase==='idle'&&b.flex583&&Number.isFinite(Number(b.flex583.ratio))?Number(b.flex583.ratio):null;return {basic,now,reserve}}
 function status135(k){let s=signal(k),b=book(k),d=s.last?.[0],old=age135(d),recent=ready135(k),q=requestLog[k],log=q?.state==='success'?'조회 성공':q?.state==='failure'?'조회 실패':(S.data?.[k]?.daily?.length?'저장 자료':'내장 자료');let quote=recent?'정상 기준일':!d?'확정 종가 없음':'기준일 확인 필요';return {d,old,quote,log,detail:q?.detail||'',recent,ok: b.calendar===date,confirm:!!b.confirmed,schedule:hasSchedule135(k),phase:b.phase||'idle'};}
-// v5.9.145: non-mutating explanation of why a sell candidate is absent.
+// v5.9.146: non-mutating explanation of why a sell candidate is absent.
 // This does NOT override plan(), start a round, alter confirmations, or submit orders.
 function diagnose137(k){
  const b=book(k),s=signal(k),p=plan(k),c=active(k);
@@ -7380,7 +7380,7 @@ function renderOrder135(){
   const warn=r.now!==r.basic||r.reserve!==null;
    const expected138=b.phase==='sell'&&Number(b.sold||0)===0?split(Math.floor(b.qty*r.now/100),active(k).ns):null;
    const needsRebalance138=!!(expected138&&!b.pendingEnd&&expected138.length===(b.slots||[]).length&&expected138.some((q,i)=>q!==Number(b.slots[i]||0)));
-   // v5.9.145: reset is offered ONLY for a sell-phase round with no recorded fills and no cash movement.
+   // v5.9.146: reset is offered ONLY for a sell-phase round with no recorded fills and no cash movement.
    // A previous round's completed fills are never changed by this operation.
    const resetEligible139=b.phase==='sell'&&Number(b.sold||0)===0&&Number(b.gross||0)===0
       &&Math.abs(Number(b.cash||0)-Number(b.openCash??b.cash??0))<0.000001
@@ -7510,7 +7510,7 @@ window.wm135ChangeRatio=function(k){
   if(newRemaining>oldRemaining)return alert('기존 잔여 분할보다 수량이 증가합니다. 다음 회차에서 변경해 주세요.');
    if(!confirm(`기존 체결 ${sold}주는 유지합니다.\n비중 ${r.now}% → ${v}%\n목표 총매도 ${cap}주 / 앞으로 매도할 최대 잔량 ${newRemaining}주\n잔여 차수는 균등하게 다시 배분됩니다. (실제 주문가·차등 지정가는 기존 전략 유지)\n\n실제 증권사에 등록한 기존 미체결 매도 주문을 모두 취소했으며 취소 완료를 확인했습니까? 확인 후에만 잔여 수량을 재배분합니다.`))return;
   if(!snapshot38())return;
-   // v5.9.145: rebalance ALL unfilled tiers, not just trim later tiers.
+   // v5.9.146: rebalance ALL unfilled tiers, not just trim later tiers.
    // Example: SOL 919 shares, 10%, 5 tiers, zero fills => 18/18/18/18/19 (NOT 55/36/0/0/0).
    // Existing actual sell fills remain permanently recorded and completed tiers are never reopened.
    const previousSlots=Array.isArray(b.slots)?b.slots:[];
@@ -7537,7 +7537,7 @@ window.wm135ChangeRatio=function(k){
  S.config[k]={...(S.config[k]||{}),ratio:v};delete b.flex583;
  save();render();
 };
-// v5.9.145: User-initiated reset of ONE unfilled covered-call round.
+// v5.9.146: User-initiated reset of ONE unfilled covered-call round.
 // Zero fills are established from both aggregate fields and current-round history.
 // No stock holding, actual cash, previous completed history or algorithm setting is deleted.
 window.wm139ResetZeroFill=function(k){
@@ -7583,7 +7583,7 @@ function collapse135(container,selector=':scope > section'){
    // Re-running the settings setup must never close a panel opened by the user.
   s.querySelectorAll('details[open]').forEach(el=>el.open=false);
   }
-  // v5.9.145: close native detail groups ONLY on their initial accordion setup.
+  // v5.9.146: close native detail groups ONLY on their initial accordion setup.
   // Do not reset user-expanded stocks on resize, scroll, tab-bar redraw or viewport changes.
   }
 }
@@ -7646,7 +7646,7 @@ function general135(){
  </section>`;
  hub.insertAdjacentHTML('afterbegin',box);
 }
-// v5.9.145: accordion snapshot is UI-only. It never reads or writes strategy state.
+// v5.9.146: accordion snapshot is UI-only. It never reads or writes strategy state.
 function wm136Context(){
  if(!mob())return null;
  if(mode==='cc'&&tab===2)return {name:'cc-settings',root:by('main'),selector:':scope > section'};
@@ -7785,7 +7785,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 <script id="wm140RatioUI">
-/* v5.9.145 — same visual reference/working allocation vocabulary for three strategies.
+/* v5.9.146 — same visual reference/working allocation vocabulary for three strategies.
    READ ONLY annotations; all trading, persistence and ratio-setting actions still use the existing engines.
    Recommendation values: covered call 30% from defaults(k); general per-item from GSEED;
    basic per strategy from preset56. Never treat these as an instruction to trade. */
@@ -7878,7 +7878,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="wm142Style">
-/* v5.9.145 - Single consistent mobile operation language; native engines remain untouched. */
+/* v5.9.146 - Single consistent mobile operation language; native engines remain untouched. */
 @media(max-width:760px){
   body.wm130Ready {--wm142-bg:#f4f7fb;--wm142-ink:#19364e;--wm142-sub:#506880;--wm142-line:#dce6f0;--wm142-accent:#225b82;}
   .wm142Unified{box-sizing:border-box;margin:10px 11px 14px;padding:15px 13px 16px;border:1px solid var(--wm142-line);border-radius:16px;background:#fff;color:var(--wm142-ink);box-shadow:0 3px 15px #18375e0e;scroll-margin-top:16px}
@@ -7962,7 +7962,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(min-width:761px){.wm143Unified .wm143Cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wm143Card{padding:14px;border:1px solid #d9e4ee;border-radius:12px}.wm143Filters button{margin:4px;padding:8px}.wm143Graph{width:100%}.wm143Metrics{display:flex;gap:12px}}
 </style>
 <script id="wm142Script">
-/* v5.9.145 — unified mobile screens and read-only order previews.
+/* v5.9.146 — unified mobile screens and read-only order previews.
  * Existing windmill engines, transaction data, storage keys, trading thresholds,
  * filled orders and simulation journals are not rewritten by this adapter. */
 (function(){
@@ -8050,7 +8050,7 @@ function summaryBasic(){
  return {list:[{name:a.name||a.ticker||'SOXL',code:a.ticker||'SOXL',status:'원본 주문표 확인',tone:'warn',date:day||'미확인',ratio,baseRatio:ratio,referenceRatio:ref,qty:null,quote:'원본 주문표 참조',note,action:'wm130MoreAction(\'settings\')',actionLabel:'운용 설정',reference:true}],sell:null,buy:null,pending:1,known:false,source:'기본풍차 내부 주문표 · 조회 상태는 원본 화면에서 확인',hint:'기본풍차는 기존 엔진의 주문표를 그대로 사용합니다. 미확인 주문을 0건으로 표시하지 않습니다.'};
 }
 function viewName(m){return m==='cc'?'국내 커버드콜풍차':m==='general'?'국내 일반풍차':'기본풍차 · SOXL'}
-/* v5.9.145 consolidated order / position / chart / reference-signal read-only view.
+/* v5.9.146 consolidated order / position / chart / reference-signal read-only view.
   No strategy parameters, fills, stored positions or plan calculations are modified here. */
 let wm143Filter='orders',wm143ChartKey='',wm143Rows=[],wm143Mode='cc';
 const wm143Safe=s=>escape(s==null?'':String(s));
@@ -8166,7 +8166,7 @@ function wm143CopyLines(xs){
 window.wm143CopyOne=function(i){const x=wm143Rows[i];if(x)wm143CopyText(wm143CopyLines([x]))};
 window.wm143CopyAll=function(){const s=summaryCc();wm143CopyText(wm143CopyLines(s.list))};
 
-/* v5.9.145 — direct order-card copy / execution-entry UI.
+/* v5.9.146 — direct order-card copy / execution-entry UI.
    All executed fills are delegated to the EXISTING strategy functions. No broker orders. */
 function wm145CCCandidate(k,tier){
  if(context()?.m!=='cc'||context()?.tab!=='orders')return null;
@@ -8282,7 +8282,7 @@ window.wm145RecordBasic=function(i){
 };
 
 
-/* v5.9.145: one-to-one stock selection for the existing chart and signal screens.
+/* v5.9.146: one-to-one stock selection for the existing chart and signal screens.
    Read-only navigation. The windmill strategies and fill/storage flows are unchanged. */
 let wm144ReturnState=null;
 function wm144Resolve(i){
@@ -8487,6 +8487,226 @@ get('basicFrame')?.addEventListener('load',()=>{schedule();const d=get('basicFra
 const target=get('main');if(target)new MutationObserver(schedule).observe(target,{childList:true,subtree:false});
 const hub=get('hub');if(hub)new MutationObserver(schedule).observe(hub,{childList:true,subtree:false});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
+})();
+
+</script>
+<script id="wm146BrowserBack">
+/* v5.9.146 — Android browser/PWA Back gesture navigation bridge.
+ * UI navigation only: no positions, settings, orders, fills, strategy calculations,
+ * saved schemas or external endpoints are changed. */
+(function () {
+  'use strict';
+  if (window.__wm146BackInstalled) return;
+  window.__wm146BackInstalled = true;
+  const VER = '5.9.146';
+  const get = id => document.getElementById(id);
+  const onMobile = () => window.matchMedia('(max-width:760px)').matches;
+  const safeNum = v => Number.isFinite(Number(v)) ? Math.max(0, Number(v)) : 0;
+  let ready = false, restoring = false, queued = false, rootNotified = false, settleUntil = 0;
+  let active = null, pendingPop = null;
+  const toKey = s => [s.m, s.view, s.sim, s.overlay, s.native ? 'expanded' : 'closed'].join('|');
+  const isVisible = id => { const el=get(id); return !!(el && !el.hidden && getComputedStyle(el).display !== 'none'); };
+  function getView(m) {
+    if (m === 'home') return 'home';
+    if (isVisible('wm130More')) return 'more';
+    try {
+      if (m === 'cc') {
+        const t = typeof tab === 'number' ? tab : null;
+        if (t === 1) return 'records';
+        if (t === 2) return 'settings';
+        if (t === 3) return 'guide';
+        if (t === 4) return 'analysis';
+        return 'orders';
+      }
+      if (m === 'general') {
+        const t = typeof gt === 'number' ? gt : null;
+        return t === 0 ? 'stocks' : t === 1 ? 'orders' : t === 2 ? 'records' : t === 3 ? 'settings' : 'analysis';
+      }
+      const t = get('basicFrame')?.contentWindow?.wm126BasicState?.()?.tab;
+      return ({dash:'stocks',orders:'orders',rounds:'records',set:'settings',guide:'guide',bt:'analysis',sim:'sim'})[t] || 'orders';
+    } catch (_) { return 'orders'; }
+  }
+  function snapshot() {
+    const m = typeof mode === 'string' && ['home','basic','cc','general'].includes(mode) ? mode : 'home';
+    const o = isVisible('simOverlay39') ? 'cc-sim'
+      : isVisible('wm145Modal') ? 'fill-modal'
+      : isVisible('pdRoot') ? 'chart'
+      : isVisible('wmSig68') ? 'signal' : '';
+    const sim = document.body.dataset.wm132Sim || '';
+    return {m, view:getView(m), sim, overlay:o, native:document.body.classList.contains('wm142ShowNative'), y:safeNum(window.scrollY)};
+  }
+  function setState(s, replace) {
+    const state = {wm146:VER, route:s};
+    try { (replace ? history.replaceState : history.pushState).call(history, state, document.title); return true; }
+    catch (err) { console.warn('풍차 뒤로가기 기록을 저장할 수 없습니다:', err); return false; }
+  }
+  function rememberScroll() {
+    if (!ready || restoring || !active) return;
+    const current = snapshot();
+    if (toKey(current) === toKey(active)) {
+      const updated = {...active, y:current.y};
+      setState(updated, true);
+      active = updated;
+    }
+  }
+  function commit() {
+    queued = false;
+    if (!ready || restoring || !onMobile()) return;
+    const next = snapshot();
+    if (active && toKey(next) === toKey(active)) return;
+    if (setState(next, false)) { active = next; rootNotified = false; }
+  }
+  function schedule(userAction=false) {
+    if (!ready || restoring || queued) return;
+    // Delayed paint operations triggered by restoring previous views must not
+    // create new history entries, but real user actions remain immediately responsive.
+    if (!userAction && Date.now() < settleUntil) return;
+    queued = true;
+    setTimeout(commit, 0);
+  }
+  function wrap(name) {
+    const fn = window[name];
+    if (typeof fn !== 'function' || fn.__wm146Wrapped) return;
+    const wrapped = function (...args) {
+      if (!restoring) rememberScroll();
+      const r = fn.apply(this, args);
+      if (!restoring) schedule(true);
+      return r;
+    };
+    wrapped.__wm146Wrapped = true;
+    window[name] = wrapped;
+  }
+  function instrumentBasic() {
+    try {
+      const w = get('basicFrame')?.contentWindow;
+      if (!w || w.__wm146BasicBound || typeof w.wm126BasicGo !== 'function') return;
+      const native = w.wm126BasicGo;
+      w.wm126BasicGo = function (...args) {
+        if (!restoring) rememberScroll();
+        const result = native.apply(this,args);
+        if (!restoring) schedule(true);
+        return result;
+      };
+      w.__wm146BasicBound = true;
+    } catch (_) { /* iframe might not yet be loaded */ }
+  }
+  function flash(message) {
+    let el = get('wm146BackNotice');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'wm146BackNotice';
+      el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+      el.style.cssText = 'position:fixed;bottom:82px;left:50%;transform:translateX(-50%);max-width:92%;width:max-content;padding:11px 17px;background:#203549;color:#fff;border-radius:12px;box-shadow:0 5px 24px #0005;z-index:2147483646;font:500 14px/1.4 system-ui,sans-serif;pointer-events:none;text-align:center';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(el.__wm146Hide);
+    el.__wm146Hide = setTimeout(() => {el.hidden = true}, 2200);
+  }
+  function closeOverlay(current,target) {
+    if (current.overlay === target.overlay) return true;
+    try {
+      if (current.overlay === 'fill-modal') { window.wm145Close?.(); return true; }
+      if (current.overlay === 'chart') {
+        const b = get('pdRoot')?.querySelector('.pdHead button');
+        if (b) b.click(); else window.pdClose?.();
+        return true;
+      }
+      if (current.overlay === 'signal') {
+        const b=get('ws68Back');
+        if (b) b.click(); else window.wmSig68?.close?.();
+        return true;
+      }
+      if (current.overlay === 'cc-sim') {
+        const b=get('simOverlay39')?.querySelector('.wm132OverlayBar button,button');
+        if (b) b.click(); else get('simOverlay39')?.remove();
+        // The existing simulator may ask for confirmation. Keep the simulator
+        // on screen if the user cancels that confirmation.
+        return !isVisible('simOverlay39');
+      }
+    } catch (e) { console.warn('기존 화면 닫기 실패',e); }
+    return true;
+  }
+  function restore(target) {
+    const before = snapshot();
+    if (!closeOverlay(before,target)) return false;
+    try {
+      if (before.sim && !target.sim) window.wm132ReturnSim?.();
+      if (target.m === 'home') {
+        if (typeof mode !== 'undefined' && mode !== 'home') window.wm130Kind?.('home');
+      } else {
+        if (typeof mode !== 'undefined' && mode !== target.m) window.wm130Kind?.(target.m);
+        const current = snapshot();
+        if (target.sim && !current.sim && target.overlay !== 'cc-sim') window.wm132OpenSim?.();
+        if (target.view === 'more') {
+          if (!isVisible('wm130More')) window.wm130Go?.('more');
+        } else if (target.view === 'settings' || target.view === 'guide' || target.view === 'analysis') {
+          window.wm130MoreAction?.(target.view);
+        } else if (['orders','stocks','records'].includes(target.view)) {
+          window.wm130Go?.(target.view);
+        }
+      }
+      if (target.native && !document.body.classList.contains('wm142ShowNative')) window.wm142NativeToggle?.(true);
+      if (!target.native && document.body.classList.contains('wm142ShowNative')) window.wm142NativeToggle?.(false);
+      if (target.overlay === 'chart' || target.overlay === 'signal') {
+        // Forward navigation is deliberately not used to trigger potentially
+        // stale read-only analysis selections; the user can reopen it on the card.
+      }
+      return true;
+    } catch (err) {console.warn('풍차 뒤로가기 화면 복원 실패',err);return false;}
+  }
+  function handlePop(ev) {
+    if (!ready || !onMobile() || !ev.state?.wm146) return;
+    const target = ev.state.route;
+    if (!target) return;
+    if (restoring) { pendingPop = ev.state; return; }
+    const old = snapshot();
+    restoring=true; settleUntil=Date.now()+400;
+    const ok = restore(target);
+    if (!ok) {
+      setState(old,false); active=old;
+      flash('현재 화면을 유지했습니다. 작업을 마친 후 뒤로가기를 이용하세요.');
+    } else {
+      active = target;
+      if (target.m === 'home' && old.m === 'home' && !old.overlay && !rootNotified) {
+        flash('홈 화면입니다. 한 번 더 뒤로가면 앱을 종료합니다.');
+        rootNotified=true;
+      }
+      setTimeout(()=>{
+        requestAnimationFrame(()=>window.scrollTo({top:safeNum(target.y),behavior:'instant'}));
+      }, 70);
+    }
+    setTimeout(()=>{
+      restoring=false;
+      if (pendingPop) {
+        const next = pendingPop;pendingPop=null;
+        handlePop({state:next});
+      }
+    }, 90);
+  }
+  function init() {
+    if (ready) return;
+    for (const f of ['wm130Kind','wm130Go','wm130MoreAction','wm132EnterOrders','wm132OpenSim','wm132ReturnSim','wm132SimNav',
+      'wm133NativeOpen','wm130Market','wm130Signals','wm130Backup','wm144OpenChart','wm144OpenSignal',
+      'wm142NativeToggle','wm145RecordCC','wm145RecordGeneral','wm145RecordBasic','wm145OpenGeneralNative',
+      'pdOpen','openSim39']) wrap(f);
+    const frame=get('basicFrame');
+    frame?.addEventListener('load',()=>{instrumentBasic();schedule()});
+    instrumentBasic();
+    // Direct chart/modal transitions are also observed if invoked by an older native control.
+    const mo = new MutationObserver(()=>schedule());
+    mo.observe(document.body,{childList:true});
+    for (const id of ['pdRoot','wmSig68']) { const el=get(id); if (el) mo.observe(el,{attributes:true,attributeFilter:['hidden','style','class']}); }
+    const initial=snapshot();
+    // Browser history initially has only one document entry, so a gesture exits.
+    // Keep a home state underneath the current page: one Back returns to home.
+    const home = {...initial,m:'home',view:'home',sim:'',overlay:'',native:false,y:0};
+    if (!setState(home,true) || !setState(initial,false)) return;
+    active=initial;ready=true;
+    window.addEventListener('popstate',handlePop);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 
 </script>
