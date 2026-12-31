@@ -10147,23 +10147,29 @@ function wm7449Expected(sym){const lim=wm7443Lim(sym.startsWith('US:')?'US':'KR'
 /* 공용 저장소 일봉: 원장 쪽(등록 종목)과 별도 저장소 중 긴 쪽 */
 function wm7449Rows(sym){let a=[],b=[];try{a=wm18Confirmed(wm18RowsPrior(DB,sym),sym)}catch(e){}try{b=wm18Confirmed(wm730NormalizeDaily(wm19Cache.prices[sym]?.rows||[]),sym)}catch(e){}
  if(!a.length)return b;if(!b.length)return a;try{return wm18MergeRows(a.length>=b.length?b:a,a.length>=b.length?a:b,sym)}catch(e){return a.length>=b.length?a:b}}
-function wm7449Need(sym){const rows=wm7449Rows(sym),m=wm7449Meta()[sym]||{},full=!!m.full||!!(typeof wm7445Store==='function'&&wm7445Store().full[sym]),{lim,exp}=wm7449Expected(sym);
+function wm7449Need(sym){const rows=wm7449Rows(sym),m=wm7449Meta()[sym]||{},short=rows.length<=330&&rows.length&&rows[0][0]>=new Date(Date.now()-490*864e5).toISOString().slice(0,10),full=!short&&(!!m.full||!!(typeof wm7445Store==='function'&&wm7445Store().full[sym])),{lim,exp}=wm7449Expected(sym);
  if(!rows.length)return {sym,rows,kind:'max',label:'자료 없음 · 전체 조회'};
- if(!full)return {sym,rows,kind:'max',label:'전체 기간 미확인 · 전체 조회'};
+ if(!full)return {sym,rows,kind:'max',label:short?'약 1년치뿐 · 전체 기간 조회':'전체 기간 미확인 · 전체 조회'};
  if(rows.at(-1)[0]<exp&&m.seen!==lim)return {sym,rows,kind:'1y',label:'최신 일봉 추가 ('+rows.at(-1)[0]+' 이후)'};
  return {sym,rows,kind:'',label:'최신 · 조회 생략'}}
-async function wm7449Fetch(syms,onTick){syms=[...new Set(syms.filter(Boolean))];const bad=syms.filter(s=>!wm7449Valid(s));if(bad.length)throw Error('형식 확인: '+bad.join(', '));
+/* 전체 기간 보강: 기본 경로(네이버 최대 약 3,000일 · 예전 Apps Script는 1년)보다 앞선 야후 일봉을 겹치는 종가가 3% 이내일 때만 앞에 붙임. 겹치는 날짜는 기본 경로 값 유지 */
+function wm7449Extend(base,y){if(!y.length||!base.length||y[0][0]>=base[0][0])return {rows:base,add:0};const bm=new Map(base.map(r=>[r[0],r])),ov=y.filter(r=>bm.has(r[0])).slice(0,20);
+ if(ov.length<5||ov.filter(r=>Math.abs(bm.get(r[0])[4]/r[4]-1)<=.03).length<ov.length*.8)return {rows:base,add:0};const pre=y.filter(r=>r[0]<base[0][0]);return {rows:[...pre,...base],add:pre.length}}
+async function wm7449Fetch(syms,onTick,force){if(force){const m=wm7449Meta();for(const x of syms)if(m[x])m[x]={...m[x],full:false,seen:''};wm7449PutMeta(m);if(typeof wm7445Store==='function'){const st=wm7445Store();let ch=false;for(const x of syms){if(st.full[x]){delete st.full[x];ch=true}if(st.seen[x]){delete st.seen[x];ch=true}}if(ch)wm7445Put(st)}}
+ syms=[...new Set(syms.filter(Boolean))];const bad=syms.filter(s=>!wm7449Valid(s));if(bad.length)throw Error('형식 확인: '+bad.join(', '));
  if(!syms.length)throw Error('티커를 입력하세요');if(wm17Fetching||wm17Busy)throw Error('다른 시세 조회·저장이 진행 중입니다');
  const plan=syms.map(wm7449Need),out=new Map(plan.map(p=>[p.sym,{sym:p.sym,state:p.kind?'대기':'생략',msg:p.label}])),valid=[],meta=wm7449Meta();
  const groups=new Map();for(const p of plan.filter(p=>p.kind)){const url=wm18URLFor(p.sym);if(!url){out.set(p.sym,{sym:p.sym,state:'실패',msg:'Apps Script 주소 미설정 · 더보기에서 저장'});continue}const k=url+'|'+p.kind;if(!groups.has(k))groups.set(k,{url,range:p.kind,syms:[]});groups.get(k).syms.push(p.sym)}
  wm17Fetching=true;wm18Cancelled=false;wm18Deadline=Date.now()+240000;
  const one=async(url,list,range,retry)=>{let data;try{data=await wm18Request(url,list,range,false)}catch(e){if(retry&&list.length>1){for(const s of list)await one(url,[s],range,false);return}for(const s of list)out.set(s,{sym:s,state:'실패',msg:wm18Message(e)});if(e.stop)throw e;return}
-  for(const s of list){try{const r=wm18CheckEntry(data.get(s),s,false);let rows=wm18Confirmed(r.rows,s);if(rows.length<2)throw Error('확정 일봉 2개 미만');const old=wm7449Rows(s);
+  let ydata=null;if(range==='max'){try{ydata=await wm18Request(url,list,'max',true)}catch(e){if(e.stop)throw e;ydata=null}}
+  for(const s of list){try{const r=wm18CheckEntry(data.get(s),s,false);let rows=wm18Confirmed(r.rows,s);if(rows.length<2)throw Error('확정 일봉 2개 미만');
+    let ext='';if(ydata){try{const ye=ydata.get(s);if(ye&&Array.isArray(ye.daily)&&(!ye.granularity||ye.granularity==='1d')){const y=wm18Confirmed(wm730NormalizeDaily(ye.daily),s);const c=wm7449Extend(rows,y);if(c.add){rows=c.rows;ext=' · 야후 과거 일봉 '+c.add+'개 보강'}}}catch(e){}}const old=wm7449Rows(s);
     if(old.length){try{rows=wm18MergeRows(old,rows,s)}catch(e){if(e.code==='stale'||old.at(-1)[0]>=rows.at(-1)[0]){out.set(s,{sym:s,state:'유지',msg:'서버 갱신 전 · 저장 일봉 '+old.at(-1)[0]+'까지 유지'});const ex=wm7449Expected(s);meta[s]={...(meta[s]||{}),seen:ex.lim};continue}
       if(e.code==='history'&&range!=='max'){await one(url,[s],'max',false);continue}throw e}}
-    valid.push({symbol:s,code:s.split(':')[1],rows});const ex=wm7449Expected(s),capped=range==='max'&&rows.length<=330&&rows[0][0]<new Date(Date.now()-400*864e5).toISOString().slice(0,10);
+    valid.push({symbol:s,code:s.split(':')[1],rows});const ex=wm7449Expected(s),capped=range==='max'&&rows.length<=330&&rows[0][0]>=new Date(Date.now()-490*864e5).toISOString().slice(0,10);
     meta[s]={...(meta[s]||{}),seen:ex.lim,full:range==='max'?!capped:(meta[s]?.full||false),capped:range==='max'?capped:meta[s]?.capped};
-    out.set(s,{sym:s,state:'저장',msg:(range==='max'?'전체 기간':'최근 자료 추가')+' · '+rows.length+'봉 · '+rows[0][0]+' ~ '+rows.at(-1)[0]+(capped?' · ⚠ 서버가 약 1년치만 보냄 (Apps Script 재배포 필요)':'')})}
+    out.set(s,{sym:s,state:'저장',msg:(range==='max'?'전체 기간':'최근 자료 추가')+' · '+rows.length+'봉 · '+rows[0][0]+' ~ '+rows.at(-1)[0]+ext+(capped?' · ⚠ 약 1년치만 받음 (최근 상장 종목이 아니면 Apps Script 재배포 필요 · 다음 조회 때 다시 전체 기간 요청)':'')})}
    catch(e){out.set(s,{sym:s,state:'실패',msg:wm18Message(e)})}}
   onTick&&onTick(out)};
  try{for(const g of groups.values())for(let i=0;i<g.syms.length;i+=3)await one(g.url,g.syms.slice(i,i+3),g.range,true)}
@@ -10203,7 +10209,7 @@ function wm7449BatchHTML(){const opt=m=>`<option value="US" ${m==='US'?'selected
  <p class="small muted">티커를 쉼표·띄어쓰기·줄바꿈으로 구분해 입력합니다. 6자리 숫자 코드는 국내, 나머지는 아래 기본 시장으로 봅니다. KR:·US:를 앞에 붙여도 됩니다. 주봉은 일봉을 월~일 단위로 합친 값이며, 이번 주 미완성 주봉은 complete=0으로 표시합니다.</p>
  <div class="grid2"><label>기본 시장<select data-wm7449-f="lmarket">${opt(wm7449.lmarket)}</select></label><div></div></div>
  <label>종목 목록<textarea data-wm7449-f="list" rows="3" placeholder="QLD, TQQQ, SOXL, QQQ, SPY&#10;069500 122630">${h(wm7449.list)}</textarea></label>
- <div class="actions"><button type="button" class="btn primary" data-wm7449="batch" ${wm7449.busy?'disabled':''}>전체 조회 (빠진 부분만)</button></div>
+ <div class="actions"><button type="button" class="btn primary" data-wm7449="batch" ${wm7449.busy?'disabled':''}>전체 조회 (빠진 부분만)</button><button type="button" class="btn soft" data-wm7449="batch-full" ${wm7449.busy?'disabled':''}>전체 기간 다시 받기</button></div><p class="xs muted">이미 받은 자료가 1년치뿐이면 「전체 기간 다시 받기」를 누르세요. 상장일부터 다시 받고, 기본 경로(네이버 최대 약 3,000일)보다 앞선 기간은 야후 일봉으로 보강합니다.</p>
  <div class="actions"><button type="button" class="btn soft" data-wm7449="wcsv">주봉 CSV 저장</button><button type="button" class="btn soft" data-wm7449="wjson">주봉 JSON 저장</button><button type="button" class="btn soft" data-wm7449="dcsv">일봉 CSV 저장</button><button type="button" class="btn soft" data-wm7449="djson">일봉 JSON 저장</button><label class="btn soft" style="cursor:pointer">일봉 JSON 가져오기<input type="file" accept=".json,application/json" data-wm7449-file hidden></label></div>
  ${rows?`<div class="tblwrap"><table class="data datalist"><tr><th>종목</th><th>상태</th><th>일봉</th><th>주봉</th><th>내용</th><th></th></tr>${rows}</table></div>`:''}
  <p class="small" aria-live="polite" data-wm7449-bnote>${h(wm7449.bnote)}</p>`}
@@ -10226,14 +10232,14 @@ document.addEventListener('change',async e=>{const n=e.target.closest?.('[data-w
 document.addEventListener('click',async e=>{const pick=e.target.closest?.('[data-wm7449-pick]');const b=e.target.closest?.('[data-wm7449]');if(!pick&&!b)return;e.preventDefault();e.stopImmediatePropagation();
  const s=WM7420.selectForPage();const box=e.target.closest('[data-wm7435b]')||document;wm7449ReadUI(box);
  if(pick){const sym=pick.dataset.wm7449Pick;wm7449.market=sym.slice(0,2);wm7449.ticker=sym.slice(3);wm7449SaveUI();render();return}
- const a=b.dataset.wm7449;
+ let a=b.dataset.wm7449;
  try{
   if(['wcsv','wjson','dcsv','djson'].includes(a)){wm7449Save(a);return}
-  const needBasic=a!=='batch';if(needBasic&&(!s||s.kind!=='basic'))throw Error('분석 탭에서 기본풍차 종목을 먼저 고르세요');const st=needBasic?wm7435BasicState(s):null;if(st)st.open=true;
+  const needBasic=a!=='batch'&&a!=='batch-full';if(needBasic&&(!s||s.kind!=='basic'))throw Error('분석 탭에서 기본풍차 종목을 먼저 고르세요');const st=needBasic?wm7435BasicState(s):null;if(st)st.open=true;
   if(a==='apply'){wm7449Apply(st);render();return}
-  if(a==='fetch-apply'||a==='batch'){const syms=a==='batch'?wm7449ListSyms():[wm7449Sym(wm7449.ticker,wm7449.market),wm7449.index?wm7449Sym(wm7449.index,wm7449.market):''].filter(Boolean);
+  if(a==='fetch-apply'||a==='batch'||a==='batch-full'){const force=a==='batch-full';if(force)a='batch';const syms=a==='batch'?wm7449ListSyms():[wm7449Sym(wm7449.ticker,wm7449.market),wm7449.index?wm7449Sym(wm7449.index,wm7449.market):''].filter(Boolean);
    wm7449.busy=true;if(a==='batch'){wm7449.bnote='조회 중 · '+syms.length+'개';wm7449.res=[]}else wm7449.note='조회 중 · '+syms.join(', ');render();
-   try{const res=await wm7449Fetch(syms,out=>{if(a==='batch'){const v=[...out.values()];const n=el('content')?.querySelector('[data-wm7449-bnote]');if(n)n.textContent='조회 중 · 완료 '+v.filter(x=>x.state!=='대기').length+'/'+v.length}});
+   try{const res=await wm7449Fetch(syms,(out=>{if(a==='batch'){const v=[...out.values()];const n=el('content')?.querySelector('[data-wm7449-bnote]');if(n)n.textContent='조회 중 · 완료 '+v.filter(x=>x.state!=='대기').length+'/'+v.length}}),force);
     const c=st=>res.filter(x=>x.state===st).length,sum='저장 '+c('저장')+' · 생략 '+c('생략')+' · 유지 '+c('유지')+' · 실패 '+c('실패');
     if(a==='batch'){wm7449.res=res;wm7449.bnote='완료 · '+sum}else{wm7449.res=res;wm7449.busy=false;const fail=res.filter(x=>x.state==='실패'&&x.sym===wm7449Sym(wm7449.ticker,wm7449.market));if(fail.length)throw Error(fail[0].sym+' 조회 실패 · '+fail[0].msg);wm7449Apply(st);wm7449.note=sum+' · '+wm7449.note}}
    finally{wm7449.busy=false}render();return}
@@ -10257,7 +10263,7 @@ document.addEventListener('click',e=>{const add=e.target.closest?.('[data-wm7450
  const s=bt.dataset.wm7450Bt;wm7449.market=s.slice(0,2);wm7449.ticker=s.slice(3);wm7449.index='';wm7449SaveUI();wm7449.autoApply=s;
  if(view.kind!=='basic'){const sel=el('strategy');sel.value='basic';sel.dispatchEvent(new Event('change',{bubbles:true}))}
  nav('analysis');setTimeout(()=>{const d=el('content')?.querySelector('.wm7435b');if(d){d.open=true;d.scrollIntoView({block:'start'})}},50)},true);
-if(location.hash==='#data'){view.tab='data';render()}
+if(location.hash==='#data'){view.tab='data';render();setTimeout(()=>{if(location.hash==='#data'&&view.tab!=='data'){view.tab='data';render()}},300)}
 window.WindmillV7Test.v7450={page:wm7450Page};
 
 await wm19Hydrate();
